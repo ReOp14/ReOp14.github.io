@@ -50,3 +50,15 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         });
     });
 });
+
+// Mobile menu
+const hamburger = document.querySelector(".hamburger");
+const navLinks = document.querySelector(".nav-links");
+
+function setMenu(open) {
+    navLinks.classList.toggle("open", open);
+    hamburger.setAttribute("aria-expanded", open);
+}
+
+hamburger.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+navLinks.addEventListener("click", () => setMenu(false));
